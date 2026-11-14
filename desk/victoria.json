@@ -65,12 +65,13 @@
         "time": "08:00",
         "end": "08:30",
         "title": "Coffee service and pastries",
-        "detail": "Harbour Room"
+        "detail": "Harbour Room Foyer"
       },
       {
         "time": "08:30",
         "end": "08:35",
-        "title": "Welcome remarks"
+        "title": "Welcome remarks",
+        "detail": "Harbour Room"
       },
       {
         "time": "08:35",
@@ -90,7 +91,7 @@
         "time": "10:00",
         "end": "10:15",
         "title": "Coffee break",
-        "detail": "Harbour Room"
+        "detail": "Harbour Room Foyer"
       },
       {
         "time": "10:15",
@@ -103,29 +104,31 @@
         "time": "11:00",
         "end": "12:00",
         "title": "BC tobacco update",
-        "detail": "Government of British Columbia — the lay of the land and how the Province can help"
+        "detail": "Marco Greco, Government of British Columbia — the lay of the land and how the Province can help"
       },
       {
         "time": "12:00",
         "end": "13:00",
         "title": "Lunch",
-        "detail": "Harbour Room"
+        "detail": "Harbour Room Foyer"
       },
       {
         "time": "13:00",
         "end": "13:45",
-        "title": "Session to be confirmed"
+        "title": "",
+        "detail": "Luc Seguin, RCMP"
       },
       {
         "time": "13:45",
         "end": "14:30",
-        "title": ""
+        "title": "",
+        "detail": "Melissa Tarsitano, Lipkus Law"
       },
       {
         "time": "14:30",
         "end": "15:00",
         "title": "Coffee break",
-        "detail": "Harbour Room"
+        "detail": "Harbour Room Foyer"
       },
       {
         "time": "15:00",
@@ -189,7 +192,8 @@
       {
         "time": "08:30",
         "end": "08:35",
-        "title": "Mot de bienvenue"
+        "title": "Mot de bienvenue",
+        "detail": "Harbour Room"
       },
       {
         "time": "08:35",
@@ -233,7 +237,8 @@
       {
         "time": "13:00",
         "end": "13:45",
-        "title": "Séance à confirmer"
+        "title": "Séance à confirmer",
+        "detail": "Luc Seguin, RCMP"
       },
       {
         "time": "13:45",
