@@ -17,6 +17,34 @@
   to = "/victoria/"
   status = 301
 
+# The ONGIA resource library, served as a section of this site.
+#
+# status 200 makes this a REWRITE, not a redirect: the browser stays on
+# cfaoc-symposium.ca and never sees the netlify.app address. A 301 or 302 here
+# would defeat the entire point.
+#
+# The /resources prefix is preserved on BOTH sides -- /resources/* maps to
+# /resources/:splat, not to /:splat. The resources site is built to serve at
+# that prefix. If this stripped it, every absolute link in those pages would
+# point one level above where the reader actually is and all of them would 404
+# here.
+#
+# The resource site is a separate repository and a separate Netlify site
+# (HammerHtime/ongia-resources). It holds a members-only reference whose pages
+# are never written to its publish directory, so the gate is real rather than
+# cosmetic. Nothing about this rule gives this site access to them.
+#
+# Its Content-Security-Policy is byte-identical to the one below -- both sites
+# are 'self' throughout and share a template -- so the duplicate headers
+# intersect to the same policy.
+#
+# TO TURN IT OFF: delete this block. Nothing else here depends on it.
+[[redirects]]
+  from = "/resources/*"
+  to = "https://ongia-resources.netlify.app/resources/:splat"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
