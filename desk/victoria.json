@@ -62,7 +62,10 @@
       {
         "name": "Melissa Tarsitano",
         "title": "Associate Lawyer",
-        "org": "Lipkus Law"
+        "org": "Lipkus Law",
+        "bio": [
+          "Melissa Tarsitano is a Lawyer at Lipkus Law LLP based in Toronto, Ontario, where she leads comprehensive global brand protection, anti-counterfeiting, and intellectual property enforcement initiatives. Nationally recognized for her expertise, Melissa works with world-renowned brand owners across diverse commercial industries, including luxury goods, pharmaceuticals, cosmetics, athletic equipment, entertainment, and tobacco products. Her practice covers the complete spectrum of intellectual property management and contentious enforcement: from trademark clearance, prosecution, and branding strategy, to IP litigation, domain name arbitration, cybersquatting disputes, and in-depth investigations. Specializing in the mechanics of modern illicit trade, Melissa concentrates heavily on combating digital counterfeiting and contraband distribution across social media channels, third-party marketplaces, and independent e-commerce ecosystems. Her strategic approach combines technological monitoring, rapid civil/administrative enforcement, and on-the-ground investigative operations to neutralize unauthorized distribution networks before they scale. In addition to her legal advocacy, Melissa is an active educator within the enforcement community. She frequently leads specialized training programs equipping frontline officers and investigators with the operational criteria to identify counterfeit goods, contraband and preserve critical digital evidence. Through this collaborative public-private approach, Melissa helps organizations safeguard their brand equity, protect consumer health and safety, and execute decisive cross-border enforcement actions."
+        ]
       }
     ],
     "agenda": [
@@ -70,12 +73,13 @@
         "time": "08:00",
         "end": "08:30",
         "title": "Coffee service and pastries",
-        "detail": "Harbour Room"
+        "detail": "Harbour Room Foyer"
       },
       {
         "time": "08:30",
         "end": "08:35",
-        "title": "Welcome remarks"
+        "title": "Welcome remarks",
+        "detail": "Harbour Room"
       },
       {
         "time": "08:35",
@@ -95,7 +99,7 @@
         "time": "10:00",
         "end": "10:15",
         "title": "Coffee break",
-        "detail": "Harbour Room"
+        "detail": "Harbour Room Foyer"
       },
       {
         "time": "10:15",
@@ -108,30 +112,31 @@
         "time": "11:00",
         "end": "12:00",
         "title": "BC tobacco update",
-        "detail": "Government of British Columbia — the lay of the land and how the Province can help"
+        "detail": "Marco Greco, Government of British Columbia — the lay of the land and how the Province can help"
       },
       {
         "time": "12:00",
         "end": "13:00",
         "title": "Lunch",
-        "detail": "Harbour Room"
+        "detail": "Harbour Room Foyer"
       },
       {
         "time": "13:00",
         "end": "13:45",
-        "title": "Session to be confirmed"
+        "title": "",
+        "detail": "Luc Seguin, RCMP"
       },
       {
         "time": "13:45",
         "end": "14:30",
-        "title": "Websites and online interdiction: a complement to law enforcement efforts",
-        "detail": "Danny Fournier, Rothmans, Benson & Hedges"
+        "title": "",
+        "detail": "Melissa Tarsitano, Lipkus Law"
       },
       {
         "time": "14:30",
         "end": "15:00",
         "title": "Coffee break",
-        "detail": "Harbour Room"
+        "detail": "Harbour Room Foyer"
       },
       {
         "time": "15:00",
@@ -172,7 +177,7 @@
         "title": "Superviseure et commandante d'équipe accréditée",
         "org": "Police fédérale de la GRC, région du Pacifique — Drogues et crime organisé, Nanaimo",
         "bio": [
-          "Sandy Lloyd is a Corporal, Supervisor and Accredited Team Commander with Federal Policing Pacific Region – Drugs and Organized Crime Group 5 (Nanaimo). She has over 25 years of service, 18 of which have been dedicated to Federal Policing. She has been a court-qualified drug expert since 2008. Constable Jason Ebert is also a member of FPPR-DOC, Nanaimo. He has been a member of the RCMP for over 22 years, 17 of which have been with Federal Policing. Their team is responsible for large-scale, Project-based investigations into high-level drug trafficking, and import/export, and Organized Crime groups. In 2024 and 2025, they both expanded their expertise into contraband tobacco when two of their unit’s investigations resulted in the disruption of extensive contraband cigarette distribution networks throughout BC and Alberta. Both have received advanced training from Rothmans Benson & Hedges’ Illicit Trade Prevention Unit on the manufacturing and distribution of contraband cigarettes, and continual training and development in this area. In turn, they have both been recognized within E Division as subject matter experts in contraband tobacco. They have been sharing this knowledge throughout BC and Nationally, presenting in forums including the Canadian Police College Organized Crime Course, Canadian Forum Against Organized Crime and the Counter-Illicit Finance Alliance of BC Symposium."
+          "Sandy Lloyd est caporale, superviseure et commandante d'équipe accréditée au sein de la Police fédérale, Région du Pacifique – Groupe 5 des drogues et du crime organisé (Nanaimo). Elle compte plus de 25 ans de service, dont 18 consacrés à la Police fédérale. Elle est reconnue par les tribunaux comme experte en drogues depuis 2008. Le gendarme Jason Ebert est également membre de FPPR-DOC, à Nanaimo. Il est membre de la GRC depuis plus de 22 ans, dont 17 au sein de la Police fédérale. Leur équipe est responsable d'enquêtes d'envergure, menées sous forme de projets, sur le trafic de drogues de haut niveau, l'importation et l'exportation, ainsi que les groupes du crime organisé. En 2024 et en 2025, tous deux ont élargi leur expertise au tabac de contrebande lorsque deux enquêtes de leur unité ont permis de démanteler de vastes réseaux de distribution de cigarettes de contrebande en Colombie-Britannique et en Alberta. Tous deux ont reçu une formation avancée de l'Illicit Trade Prevention Unit de Rothmans, Benson & Hedges sur la fabrication et la distribution de cigarettes de contrebande, et poursuivent leur formation et leur perfectionnement continus dans ce domaine. Ils ont ainsi tous deux été reconnus au sein de la Division E comme experts en la matière en ce qui concerne le tabac de contrebande. Ils transmettent ces connaissances partout en Colombie-Britannique et à l'échelle nationale, en présentant dans divers forums, dont le cours sur le crime organisé du Collège canadien de police, le Forum canadien contre le crime organisé et le symposium de la Counter-Illicit Finance Alliance of BC."
         ]
       },
       {
@@ -187,7 +192,10 @@
       {
         "name": "Melissa Tarsitano",
         "title": "Avocate associée",
-        "org": "Lipkus Law"
+        "org": "Lipkus Law",
+        "bio": [
+          "Melissa Tarsitano is a Lawyer at Lipkus Law LLP based in Toronto, Ontario, where she leads comprehensive global brand protection, anti-counterfeiting, and intellectual property enforcement initiatives. Nationally recognized for her expertise, Melissa works with world-renowned brand owners across diverse commercial industries, including luxury goods, pharmaceuticals, cosmetics, athletic equipment, entertainment, and tobacco products. Her practice covers the complete spectrum of intellectual property management and contentious enforcement: from trademark clearance, prosecution, and branding strategy, to IP litigation, domain name arbitration, cybersquatting disputes, and in-depth investigations. Specializing in the mechanics of modern illicit trade, Melissa concentrates heavily on combating digital counterfeiting and contraband distribution across social media channels, third-party marketplaces, and independent e-commerce ecosystems. Her strategic approach combines technological monitoring, rapid civil/administrative enforcement, and on-the-ground investigative operations to neutralize unauthorized distribution networks before they scale. In addition to her legal advocacy, Melissa is an active educator within the enforcement community. She frequently leads specialized training programs equipping frontline officers and investigators with the operational criteria to identify counterfeit goods, contraband and preserve critical digital evidence. Through this collaborative public-private approach, Melissa helps organizations safeguard their brand equity, protect consumer health and safety, and execute decisive cross-border enforcement actions."
+        ]
       }
     ],
     "agenda": [
@@ -200,7 +208,8 @@
       {
         "time": "08:30",
         "end": "08:35",
-        "title": "Mot de bienvenue"
+        "title": "Mot de bienvenue",
+        "detail": "Harbour Room"
       },
       {
         "time": "08:35",
@@ -244,7 +253,8 @@
       {
         "time": "13:00",
         "end": "13:45",
-        "title": "Séance à confirmer"
+        "title": "Séance à confirmer",
+        "detail": "Luc Seguin, RCMP"
       },
       {
         "time": "13:45",
