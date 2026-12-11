@@ -584,7 +584,7 @@ function heroLead(sub) {
   </div>`;
 }
 
-function factsStrip(ev) {
+function factsStrip(ev, attrs = '') {
   const items = [];
   if (ev.date) {
     items.push([U("lblDate","Date"), fmtLong(ev.date)]);
@@ -592,9 +592,9 @@ function factsStrip(ev) {
   } else {
     items.push([U("lblDate","Date"), U("tba","To be announced")]);
   }
-  items.push([U("lblLocation","Location"), ev.city ? `${ev.city}, ${ev.province}` : `${ev.regionLabel} — city to be announced`]);
+  items.push([U("lblLocation","Location"), ev.city ? `${ev.city}, ${ev.province}` : `${ev.regionLabel} — ${U("cityTba","City to be announced")}`]);
   items.push([U("lblCost","Cost"), U("freeToAttend","Free to attend")]);
-  return `<ul class="facts">
+  return `<ul class="facts"${attrs}>
     ${items.map(([k, v]) => `<li><span class="facts__k">${esc(k)}</span><span class="facts__v">${esc(v)}</span></li>`).join('\n    ')}
   </ul>`;
 }
@@ -1038,9 +1038,8 @@ function faqSection() {
 </section>`;
 }
 
-function ctaSection(ev) {
-  return `<section class="cta" id="register">
-  <div class="wrap cta__inner">
+function ctaInner(ev) {
+  return `
     <div>
       <h2 class="h2 cta__title">${esc(C.ctaHeading)}</h2>
       <p class="cta__body">${esc(C.ctaBody)}</p>
@@ -1050,7 +1049,12 @@ function ctaSection(ev) {
       ${ev ? registerButton(ev, { size: 'lg' }) : `<a class="btn btn--primary btn--lg" href="${attr(home())}#cities">${esc(C.chooseCity || 'Choose your city')}</a>`}
       ${ev && ev.date ? `<p class="cta__meta">${esc(fmtLong(ev.date))} · ${esc(ev.city ? ev.city + ', ' + ev.province : ev.regionLabel)}</p>` : ''}
     </div>
-  </div>
+  `;
+}
+
+function ctaSection(ev) {
+  return `<section class="cta" id="register">
+  <div class="wrap cta__inner">${ctaInner(ev)}</div>
 </section>`;
 }
 
@@ -1101,17 +1105,54 @@ function footer() {
 
 /* ------------------------------------------------------------------ pages */
 
+/* ------------------------------------------- which Forum the hub leads with */
+/* "Next event" has to mean next, not first in the list, or the front page keeps
+   selling a date that has passed with a register button to match. A Forum is
+   over once its own day is over WHERE IT IS HELD — hence the event's real end
+   instant, offset and all, rather than a date compared in the builder's time
+   zone. A dated city that has not opened registration is still the honest
+   answer: the hero degrades to "Registration opening soon" with no details
+   link. An undated city counts as still to come, so the series ends on "City to
+   be announced" rather than on a Forum already held. */
+const hasEnded = (ev) => !!ev.date && Date.parse(endISO(ev)) <= Date.now();
+function nextIndex(list) {
+  const i = list.findIndex((ev) => !hasEnded(ev));
+  return i >= 0 ? i : Math.max(0, list.length - 1);
+}
+
+/* The hub is a static file, so the build can only answer that question as it
+   stood at deploy time — and between deploys the answer goes stale. So the hub
+   ships EVERY candidate: the hero panel, the essentials band and the closing
+   call to action, once per event, with the build's own pick visible and the
+   rest `hidden`. main.js re-picks on load from each slot's data-until and shows
+   that one instead, so the page moves on the moment a Forum ends. Without
+   JavaScript the build's pick stands, which is right until a Forum passes
+   between deploys. Keep the three groups in step: main.js reads the order from
+   the "next" group and applies that one key to all of them. */
+const slotKey = (ev, i) => `${i}-${slugify(ev.slug || ev.city || ev.regionLabel || 'event')}`;
+const slotAttrs = (ev, i, group, on) =>
+  ` data-slot="${attr(group)}" data-ev="${attr(slotKey(ev, i))}"` +
+  `${ev.date ? ` data-until="${attr(endISO(ev))}"` : ''}${on ? '' : ' hidden'}`;
+
+function heroNext(ev) {
+  return `
+      <p class="hero__nextlabel">${esc(U("nextEvent","Next event"))}</p>
+      <p class="hero__nextcity">${esc(ev.city || ev.regionLabel)}${ev.province ? `, ${esc(ev.province)}` : ''}</p>
+      <p class="hero__nextdate">${esc(ev.date ? fmtLong(ev.date) : ev.dateNote || U("datesTba","Dates to be announced"))}</p>
+      ${ev.venue && ev.venue.name ? `<p class="hero__nextvenue">${esc(ev.venue.name)}</p>` : ''}
+      <div class="hero__actions">
+        ${registerButton(ev)}
+        ${isLive(ev) ? `<a class="btn btn--ghost" href="${attr(eventPath(ev))}">${esc(U("eventDetails","Event details"))}</a>` : ''}
+      </div>
+      ${ev.date ? countdown(ev) : ''}
+    `;
+}
+
 function hubPage() {
   resetSections();
   setPageEvent(null);
-  /* "Next event" must mean next, not first. Once a Forum has been held its card
-     stays on the hub, but the hero moves on by itself — otherwise the front page
-     keeps selling a date that has passed, with a register button to match. A
-     dated city that has not opened yet is still the honest answer here: the
-     hero degrades to "Registration opening soon" and no details link. */
-  const TODAY = new Date().toISOString().slice(0, 10);
-  const upcoming = EVENTS.filter((e) => e.date && e.date >= TODAY);
-  const featured = upcoming[0] || EVENTS.find((e) => isLive(e)) || EVENTS[0];
+  const active = nextIndex(EVENTS);
+  const featured = EVENTS[active] || EVENTS[0];
   /* "Host it" came out: the request form now lives inside #cities, which is
      where the question arises, and one fewer nav item is one fewer decision. */
   const nav = [
@@ -1129,8 +1170,6 @@ function hubPage() {
     '@graph': EVENTS.filter(isLive).map((ev) => eventJsonLd(ev)),
   };
 
-  const dm = featured.date ? fmtDayMonth(featured.date) : null;
-
   return (
     head({
       title: `${SITE.name} — ${SITE.tagline}`,
@@ -1145,28 +1184,24 @@ function hubPage() {
   ${heroMedia()}
   <div class="wrap hero__inner">
     ${heroLead(`<p class="lockup__meta">A free one-day symposium · Three Forums a year · Coast to coast</p>`)}
-    <div class="hero__next">
-      <p class="hero__nextlabel">${esc(U("nextEvent","Next event"))}</p>
-      <p class="hero__nextcity">${esc(featured.city || featured.regionLabel)}${featured.province ? `, ${esc(featured.province)}` : ''}</p>
-      <p class="hero__nextdate">${esc(featured.date ? fmtLong(featured.date) : 'Date to be announced')}</p>
-      ${featured.venue && featured.venue.name ? `<p class="hero__nextvenue">${esc(featured.venue.name)}</p>` : ''}
-      <div class="hero__actions">
-        ${registerButton(featured)}
-        ${isLive(featured) ? `<a class="btn btn--ghost" href="${attr(eventPath(featured))}">${esc(U("eventDetails","Event details"))}</a>` : ''}
-      </div>
-      ${featured.date ? countdown(featured) : ''}
-    </div>
+    ${EVENTS.map((ev, i) => `<div class="hero__next"${slotAttrs(ev, i, 'next', i === active)}>${heroNext(ev)}</div>`).join('\n    ')}
   </div>
   ${scrollCue()}
 </section>
-${factsBand(featured)}
+<section class="band" aria-label="Event essentials">
+  <div class="wrap">
+    ${EVENTS.map((ev, i) => factsStrip(ev, slotAttrs(ev, i, 'facts', i === active))).join('\n    ')}
+  </div>
+</section>
 ${aboutSection()}
 ${citiesSection(null)}
 ${themesSection(null)}
 ${audienceSection()}
 ${programmeSection(featured, { series: true })}
 ${faqSection()}
-${ctaSection(isLive(featured) ? featured : null)}
+<section class="cta" id="register">
+  ${EVENTS.map((ev, i) => `<div class="wrap cta__inner"${slotAttrs(ev, i, 'cta', i === active)}>${ctaInner(isLive(ev) ? ev : null)}</div>`).join('\n  ')}
+</section>
 </main>` +
     footer()
   );

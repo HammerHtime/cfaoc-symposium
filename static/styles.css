@@ -153,6 +153,12 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+/* The hub ships one hero panel, essentials band and call to action per event
+   and shows a single set (see "which Forum comes next" in build.js). Those
+   blocks each set their own display, which would otherwise win over the
+   hidden attribute and show all of them at once. */
+[hidden] { display: none !important; }
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--bar) + 24px);

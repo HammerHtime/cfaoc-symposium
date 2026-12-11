@@ -71,6 +71,31 @@
     spyLinks.forEach(function (s) { spy.observe(s.target); });
   }
 
+  /* ------------------------------------------------ which Forum comes next */
+  /* The hub is a static file, so the build could only name the next Forum as it
+     stood at deploy time — and between deploys that answer goes stale. Every
+     candidate ships in the page already (hero panel, essentials band, closing
+     call to action), so pick again here and the front page moves on by itself
+     the moment a Forum ends. data-until is that event's real end instant, in
+     its own time zone; a slot with none is a city still to be dated, which
+     always counts as still to come. Mirrors nextIndex() in build.js — change
+     one and change the other. Without JavaScript the build's pick stands. */
+  var order = document.querySelectorAll('[data-slot="next"]');
+  if (order.length > 1) {
+    var now = Date.now();
+    var pick = null;
+    for (var n = 0; n < order.length && pick === null; n++) {
+      var until = order[n].getAttribute('data-until');
+      var ends = until ? Date.parse(until) : NaN;
+      if (!until || (!isNaN(ends) && ends > now)) pick = order[n].getAttribute('data-ev');
+    }
+    if (pick === null) pick = order[order.length - 1].getAttribute('data-ev');
+    var slots = document.querySelectorAll('[data-slot]');
+    for (var m = 0; m < slots.length; m++) {
+      slots[m].hidden = slots[m].getAttribute('data-ev') !== pick;
+    }
+  }
+
   /* ----------------------------------------------------------- countdown */
   document.querySelectorAll('[data-countdown]').forEach(function (el) {
     var target = new Date(el.getAttribute('data-countdown')).getTime();
