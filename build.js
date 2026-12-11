@@ -1104,7 +1104,14 @@ function footer() {
 function hubPage() {
   resetSections();
   setPageEvent(null);
-  const featured = EVENTS.find((e) => isLive(e)) || EVENTS[0];
+  /* "Next event" must mean next, not first. Once a Forum has been held its card
+     stays on the hub, but the hero moves on by itself — otherwise the front page
+     keeps selling a date that has passed, with a register button to match. A
+     dated city that has not opened yet is still the honest answer here: the
+     hero degrades to "Registration opening soon" and no details link. */
+  const TODAY = new Date().toISOString().slice(0, 10);
+  const upcoming = EVENTS.filter((e) => e.date && e.date >= TODAY);
+  const featured = upcoming[0] || EVENTS.find((e) => isLive(e)) || EVENTS[0];
   /* "Host it" came out: the request form now lives inside #cities, which is
      where the question arises, and one fewer nav item is one fewer decision. */
   const nav = [
