@@ -177,6 +177,28 @@ still to be scheduled sorts on `sortDate`, a `YYYY-MM` hint (e.g. `"2027-04"`
 for a spring Forum). Anything with neither goes last. Set `sortDate` alongside
 `dateNote` and the card lands in the right place on its own.
 
+### The front page moves on by itself
+
+Nothing to do after a Forum is held. The hub's "Next event" panel, the band of
+essentials under it and the closing call to action always show the soonest
+Forum that has not finished yet — and they move on the moment one does, without
+waiting for a deploy.
+
+They can, because the hub ships all of them: one hero panel, band and call to
+action per event, with the build's own pick visible and the rest carrying
+`hidden`. `main.js` re-picks on load from each block's `data-until` — that
+event's real end, in its own time zone — and shows that one instead. With
+JavaScript off the build's pick stands, which is right until a Forum passes
+between deploys, so the usual answer is still correct.
+
+A city with no date yet counts as still to come, which is why the series ends on
+"City to be announced" rather than on a Forum already held. Add a city and it
+joins the rotation on its own; there is no list to keep in step.
+
+The rule lives in two places that have to agree: `nextIndex()` in `build.js` and
+the "which Forum comes next" block in `static/main.js`. Change one, change the
+other.
+
 ### Regional wording
 
 The Topics intro contains a `{region}` placeholder. It is filled in per page:
