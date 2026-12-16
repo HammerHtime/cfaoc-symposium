@@ -1069,11 +1069,17 @@ function footer() {
     <div class="foot__col">
       <p class="foot__h">${esc(U("series","Series"))}</p>
       <ul>
-        ${EVENTS.map((ev) =>
-          isLive(ev)
-            ? `<li><a href="${attr(eventPath(ev))}">${esc(ev.city)}, ${esc(ev.province)}</a></li>`
-            : `<li><span class="muted">${esc(ev.regionLabel)} — TBA</span></li>`
-        ).join('\n        ')}
+        ${EVENTS.map((ev) => {
+          /* A city with a page gets a link. One without still says what is
+             known about it — "Central Canada — to be announced" under a card
+             that already names Toronto and the day reads like a different
+             series. */
+          const where = ev.city ? `${ev.city}, ${ev.province}` : ev.regionLabel;
+          const when = ev.date ? fmtShort(ev.date) : ev.dateNote || U("tba","To be announced");
+          return isLive(ev)
+            ? `<li><a href="${attr(eventPath(ev))}">${esc(where)}</a></li>`
+            : `<li><span class="muted">${esc(where)} — ${esc(when)}</span></li>`;
+        }).join('\n        ')}
       </ul>
     </div>
     <div class="foot__col">

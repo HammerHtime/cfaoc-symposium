@@ -19,7 +19,7 @@
     "aboutBody": [
       "The Canadian Forum Against Organized Crime is a one-day national symposium. It puts the people who work those gateways in the same room: police, border services and transport partners, port and airport authorities, prosecutors, corrections and probation staff, intelligence analysts, and the community organizations that see the downstream harm first.",
       "The program is built around current, practical material: how criminal networks exploit Canadian entry points, and what enforcement and disruption look like now. Information sharing runs through the whole day, including where it breaks down between agencies and jurisdictions and what has worked to fix that. Sessions are pitched at people who will take the material back to their own caseloads.",
-      "The Forum runs three times a year in different regions, each a standalone one-day event, free to attend, with a regional view of the same national problem. Victoria closes the 2026 series. Three more Forums follow in 2027, and each is announced on this site once the city and date are set."
+      "The Forum runs three times a year in different regions, each a standalone one-day event, free to attend, with a regional view of the same national problem. Every city appears below as soon as its date is set, with its venue and program on its own page once they are confirmed."
     ],
     "themesHeading": "Topics that might be covered",
     "themesIntro": "Every one of these has been presented at a previous symposium. Each Forum draws its program from them, confirmed closer to the date, with sessions specific to {region}. A city's confirmed program is posted on its own event page.",
@@ -208,7 +208,7 @@
       }
     ],
     "ctaHeading": "Free to attend. Limited seating.",
-    "ctaBody": "Registration for each city runs on ONGIA's own events site. Victoria is open now. The other two cities are posted here as they are confirmed.",
+    "ctaBody": "Registration for each city runs on ONGIA's own events site, and opens closer to that Forum's date. The link appears here as soon as it does.",
     "speakersHeading": "Speakers",
     "speakersBody": [
       "The speaker roster is being finalized.",
@@ -241,7 +241,7 @@
     "notifyThanksTitle": "You are on the list",
     "notifyThanksBody": [
       "Thanks — we will email you as soon as this Forum has a city and a date.",
-      "In the meantime, the Victoria Forum on 24 November 2026 is open for registration."
+      "In the meantime, the Forums that already have dates are listed on the home page, and registration opens for each one closer to its date."
     ],
     "speakersMore": "More presenters are being confirmed and will be added here.",
     "agendaShapeHeading": "How the day runs",
@@ -547,7 +547,7 @@
         "aboutBody": [
           "Le Forum canadien contre le crime organisé est un symposium national d'une journée. Il réunit dans une même salle les personnes qui travaillent à ces portes d'entrée : services de police, Agence des services frontaliers du Canada et partenaires du transport, autorités portuaires et aéroportuaires, procureurs, personnel des services correctionnels et de probation, analystes du renseignement, et les organismes communautaires qui constatent les premiers les torts causés en aval.",
           "Le programme repose sur du contenu concret et actuel : comment les réseaux criminels exploitent les points d'entrée canadiens, et à quoi ressemblent aujourd'hui l'application de la loi et les efforts de perturbation. Le partage de l'information traverse toute la journée, y compris là où il achoppe entre organismes et administrations, et ce qui a permis d'y remédier. Les séances s'adressent à des gens qui rapporteront la matière dans leurs propres dossiers.",
-          "Le Forum se tient trois fois par année dans différentes régions. Chaque édition est un événement autonome d'une journée, gratuit, qui pose un regard régional sur le même problème national. Victoria clôt la série de 2026. Trois autres forums suivront en 2027, et chacun sera annoncé sur ce site dès que la ville et la date seront fixées."
+          "Le Forum se tient trois fois par année dans différentes régions. Chaque édition est un événement autonome d'une journée, gratuit, qui pose un regard régional sur le même problème national. Chaque ville paraît ci-dessous dès que sa date est fixée. Le lieu et le programme sont publiés sur sa propre page une fois confirmés."
         ],
         "themesHeading": "Sujets susceptibles d'être abordés",
         "themesIntro": "Chacun de ces thèmes a déjà été présenté lors d'un symposium précédent. Chaque Forum y puise son programme, confirmé à l'approche de la date, avec des séances propres à {region}. Le programme confirmé de chaque ville est publié sur sa propre page d'événement.",
@@ -664,7 +664,7 @@
           }
         ],
         "ctaHeading": "Gratuit. Places limitées.",
-        "ctaBody": "L'inscription se fait sur le site d'événements d'ONGIA. Victoria est ouvert dès maintenant. Les autres villes seront annoncées ici au fur et à mesure des confirmations.",
+        "ctaBody": "L'inscription se fait sur le site d'événements d'ONGIA, et ouvre à l'approche de la date de chaque Forum. Le lien paraît ici dès ce moment.",
         "citiesHeading": "Trois forums par année. Un problème national.",
         "citiesIntro": "Le Forum se tient trois fois par année dans différentes régions du pays. Chaque édition est un événement autonome d'une journée, et chacune fait l'objet d'une inscription distincte.",
         "regionFallback": "chaque région hôte",

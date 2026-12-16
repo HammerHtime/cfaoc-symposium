@@ -118,6 +118,22 @@ html,body{margin:0;background:#120406}
 }
 
 const DIST = path.join(ROOT, 'dist');
+
+/* Chrome screenshots through the local server, so `node build.js --serve` has
+   to be running. Without it Chrome still exits 0 and simply writes nothing —
+   the loop below then reports the size of the PNG that was already there and
+   looks like it worked. Check the server first, and check each file actually
+   moved. */
+function requireServer() {
+  try {
+    execFileSync('curl', ['-sfo', '/dev/null', 'http://localhost:8080/'], { stdio: 'ignore' });
+  } catch {
+    console.error('Nothing is serving http://localhost:8080 — run `node build.js --serve &` first.');
+    process.exit(1);
+  }
+}
+requireServer();
+
 fs.mkdirSync(OUT, { recursive: true });
 
 let made = 0;
@@ -126,6 +142,7 @@ for (const ev of data.events) {
   const tmp = path.join(DIST, `_og_${name}.html`);
   fs.writeFileSync(tmp, page(ev));
   const dest = path.join(OUT, `${name}.png`);
+  const started = Date.now();
   execFileSync(CHROME, [
     '--headless', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
     '--force-device-scale-factor=1', '--window-size=1200,630',
@@ -133,7 +150,12 @@ for (const ev of data.events) {
     `http://localhost:8080/_og_${name}.html`,
   ], { stdio: 'ignore' });
   fs.unlinkSync(tmp);
-  console.log('  ·', path.relative(ROOT, dest), `(${(fs.statSync(dest).size / 1024).toFixed(0)} kB)`);
+  const st = fs.statSync(dest, { throwIfNoEntry: false });
+  if (!st || st.mtimeMs < started) {
+    console.error(`Chrome wrote nothing to ${path.relative(ROOT, dest)} — is the page reachable?`);
+    process.exit(1);
+  }
+  console.log('  ·', path.relative(ROOT, dest), `(${(st.size / 1024).toFixed(0)} kB)`);
   made++;
 }
 console.log(`\n${made} preview image(s). Commit static/assets/og/ and rebuild.`);
