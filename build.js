@@ -151,7 +151,7 @@ const fmtTime = (t) => {
    over in a narrow column is noise, so the meridiem is dropped from the start
    when both ends share it. French has no meridiem to collapse. */
 const fmtRange = (start, end) => {
-  if (!start) return 'TBD';
+  if (!start) return U("tbd","TBD");
   if (!end) return fmtTime(start);
   const a = fmtTime(start);
   const b = fmtTime(end);
@@ -488,7 +488,7 @@ ${SITE.googleAnalyticsId ? `<script async src="https://www.googletagmanager.com/
    screen reader announces "Français" in French, not in English. */
 function langToggle(altPath) {
   if (!altPath) return '';
-  return `<ul class="langs" aria-label="Language">
+  return `<ul class="langs" aria-label="${attr(U("langLabel","Language"))}">
         ${LANGS.map((l) =>
           l.code === LANG.code
             ? `<li><span class="langs__on" lang="${l.code}-CA" aria-current="true">${esc(l.short)}</span></li>`
@@ -511,7 +511,7 @@ function navBar(links, cta, altPath) {
       <span class="navtoggle__bars" aria-hidden="true"></span>
       <span class="navtoggle__label">${esc(U("menu","Menu"))}</span>
     </button>
-    <nav class="nav" id="sitenav" data-nav aria-label="Main">
+    <nav class="nav" id="sitenav" data-nav aria-label="${attr(U("navLabel","Main"))}">
       <ul class="nav__list">
         ${links.map((l) => `<li><a href="${attr(l.href)}">${esc(l.label)}</a></li>`).join('\n        ')}
       </ul>
@@ -735,7 +735,7 @@ function programmeSection(ev, opts) {
     /* No sessions confirmed yet: say so plainly rather than show a table of
        placeholder rows that reads as a real schedule. */
     : `<div class="tbd">
-          <p class="tbd__mark">TBD</p>
+          <p class="tbd__mark">${esc(U("tbdMark","TBD"))}</p>
           <div class="tbd__body">
             <h3 class="tbd__title">${esc(C.agendaEmptyTitle || 'Program to be announced')}</h3>
             ${(C.agendaEmptyBody || []).map((t) => `<p>${esc(t)}</p>`).join('\n            ')}
@@ -835,7 +835,7 @@ function venueSection(ev) {
             ${v.website ? `<a class="btn btn--ghost" href="${attr(v.website)}" target="_blank" rel="noopener">${esc(U("hotelSite","Hotel website"))}</a>` : ''}
             ${ev.date ? `<a class="btn btn--ghost" href="${attr(LANG.prefix)}/${attr(ev.slug)}/${attr(ev.slug)}.ics" download>${esc(C.addToCalendar || 'Add to calendar')}</a>` : ''}
           </p>
-          ${ev.hotel && ev.hotel.rate ? `<p class="venue__hotel">Staying over? A delegate room block is held here at <strong>${esc(ev.hotel.rate)} ${esc(ev.hotel.rateUnit || 'per night')}</strong> — <a href="#hotel">see the hotel section</a>.</p>` : ''}
+          ${ev.hotel && ev.hotel.rate ? `<p class="venue__hotel">${esc(U("roomBlockLead","Staying over? A delegate room block is held here at"))} <strong>${esc(ev.hotel.rate)} ${esc(ev.hotel.rateUnit || U("perNight","per night"))}</strong> — <a href="#hotel">${esc(U("roomBlockLink","see the hotel section"))}</a>.</p>` : ''}
         </div>
       </div>
     </div>
@@ -852,7 +852,7 @@ function hotelSection(ev) {
   // The gallery is laid out for however many photos actually exist — and the
   // section is composed so that it still reads as finished with none at all.
   const gallery = photos.length
-    ? `<figure class="gallery gallery--n${Math.min(photos.length, 6)}" role="group" aria-label="Photos of ${attr(h.name)}">
+    ? `<figure class="gallery gallery--n${Math.min(photos.length, 6)}" role="group" aria-label="${attr(`${U("photosOf","Photos of")} ${h.name}`)}">
           ${photos
             .map(
               (p, i) => `<button class="gallery__item${i === 0 ? ' gallery__item--lead' : ''}" type="button"
@@ -931,7 +931,7 @@ function hostDisclosure() {
               data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="host-request">
           <p class="form__hp" hidden>
-            <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            <label>${esc(U("hpLabel","Leave this empty"))} <input name="bot-field" tabindex="-1" autocomplete="off"></label>
           </p>
 
           <div class="form__grid">
@@ -1063,7 +1063,7 @@ function footer() {
   return `<footer class="foot">
   <div class="wrap foot__inner">
     <div class="foot__brand">
-      <p class="foot__name">Canadian Forum Against Organized Crime</p>
+      <p class="foot__name">${esc(SITE.name)}</p>
       <p class="foot__tag">${esc(SITE.tagline)}</p>
     </div>
     <div class="foot__col">
@@ -1092,13 +1092,13 @@ function footer() {
     </div>
   </div>
   <div class="wrap foot__legal">
-    <p>© ${year} ${esc(SITE.organizerName)}. Hosted as a non-profit training and education event.</p>
+    <p>© ${year} ${esc(SITE.organizerName)}. ${esc(C.footLegal)}</p>
   </div>
 </footer>
-<div class="lightbox" data-lightbox-overlay role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-  <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close photo">&times;</button>
-  <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous photo" hidden>&#8592;</button>
-  <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next photo" hidden>&#8594;</button>
+<div class="lightbox" data-lightbox-overlay role="dialog" aria-modal="true" aria-label="${attr(U("lightboxLabel","Photo viewer"))}" hidden>
+  <button class="lightbox__close" type="button" data-lightbox-close aria-label="${attr(U("lightboxClose","Close photo"))}">&times;</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="${attr(U("lightboxPrev","Previous photo"))}" hidden>&#8592;</button>
+  <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="${attr(U("lightboxNext","Next photo"))}" hidden>&#8594;</button>
   <figure class="lightbox__fig">
     <img alt="" data-lightbox-img>
     <figcaption data-lightbox-cap></figcaption>
@@ -1189,12 +1189,12 @@ function hubPage() {
 <section class="hero${HERO_ART ? ' hero--art' : ''}">
   ${heroMedia()}
   <div class="wrap hero__inner">
-    ${heroLead(`<p class="lockup__meta">A free one-day symposium · Three Forums a year · Coast to coast</p>`)}
+    ${heroLead(`<p class="lockup__meta">${esc(C.heroMeta)}</p>`)}
     ${EVENTS.map((ev, i) => `<div class="hero__next"${slotAttrs(ev, i, 'next', i === active)}>${heroNext(ev)}</div>`).join('\n    ')}
   </div>
   ${scrollCue()}
 </section>
-<section class="band" aria-label="Event essentials">
+<section class="band" aria-label="${attr(U("bandLabel","Event essentials"))}">
   <div class="wrap">
     ${EVENTS.map((ev, i) => factsStrip(ev, slotAttrs(ev, i, 'facts', i === active))).join('\n    ')}
   </div>
@@ -1290,7 +1290,7 @@ ${ctaSection(ev)}
 
 function countdown(ev) {
   return `<div class="countdown" data-countdown="${attr(startISO(ev))}" role="group"
-      aria-label="Time remaining until the ${attr(ev.city || ev.regionLabel)} Forum" hidden>
+      aria-label="${attr(U("countdownLabel","Time remaining until the {city} Forum").replace("{city}", ev.city || ev.regionLabel))}" hidden>
       <p class="countdown__unit"><span data-cd="days">–</span><small>${esc(U("days","days"))}</small></p>
       <p class="countdown__unit"><span data-cd="hours">–</span><small>${esc(U("hrs","hrs"))}</small></p>
       <p class="countdown__unit"><span data-cd="mins">–</span><small>${esc(U("mins","min"))}</small></p>
@@ -1298,7 +1298,7 @@ function countdown(ev) {
 }
 
 function factsBand(ev) {
-  return `<section class="band" aria-label="Event essentials">
+  return `<section class="band" aria-label="${attr(U("bandLabel","Event essentials"))}">
   <div class="wrap">
     ${factsStrip(ev)}
   </div>
@@ -1420,7 +1420,7 @@ function notFoundPage() {
   <div class="wrap hero__inner">
     <div class="lockup">
       <p class="lockup__eyebrow">404</p>
-      <h1 class="lockup__title"><span>Page not</span><span>found</span></h1>
+      <h1 class="lockup__title"><span>${esc(U("nfTitle1","Page not"))}</span><span>${esc(U("nfTitle2","found"))}</span></h1>
       <hr class="lockup__rule">
       <p class="lockup__tagline">${esc(U("notFound","That page has moved or never existed."))}</p>
       <p class="hero__actions"><a class="btn btn--primary" href="${attr(home())}">${esc(C.backToForum || 'Back to the Forum')}</a></p>
@@ -1448,7 +1448,7 @@ function thanksPage() {
   <div class="wrap hero__inner">
     <div class="lockup">
       <p class="lockup__eyebrow">${esc(U("thankYou","Thank you"))}</p>
-      <h1 class="lockup__title"><span>Request</span><span>received</span></h1>
+      <h1 class="lockup__title"><span>${esc(U("thxTitle1","Request"))}</span><span>${esc(U("thxTitle2","received"))}</span></h1>
       <hr class="lockup__rule">
       ${(C.hostThanksBody || []).map((t) => `<p class="lockup__tagline">${esc(t)}</p>`).join('\n      ')}
       <p class="hero__actions"><a class="btn btn--primary" href="${attr(home())}">${esc(C.backToForum || 'Back to the Forum')}</a></p>

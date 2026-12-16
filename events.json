@@ -230,6 +230,8 @@
       "We read every one. If we take the Forum to your region, we will be in touch about local support and a venue."
     ],
     "regionFallback": "each host region",
+    "heroMeta": "A free one-day symposium · Three Forums a year · Coast to coast",
+    "footLegal": "Hosted as a non-profit training and education event.",
     "citiesHeading": "Three Forums a year. One national problem.",
     "citiesIntro": "The Forum runs three times a year in different regions of the country. Each is a standalone one-day event, and each is registered separately.",
     "notifyCta": "Get notified",
@@ -537,11 +539,6 @@
         "seriesLabel": "Symposium national"
       },
       "content": {
-        "navHome": "Accueil",
-        "navRegister": "Inscription",
-        "backToForum": "Retour au Forum",
-        "chooseCity": "Choisissez votre ville",
-        "addToCalendar": "Ajouter au calendrier",
         "aboutHeading": "À propos du Forum",
         "aboutLead": "Le crime organisé ne s'arrête pas aux frontières provinciales. Il emprunte les mêmes portes d'entrée dont le pays dépend : terminaux à conteneurs, aéroports, gares de triage, postes frontaliers et corridors routiers qui les relient.",
         "aboutBody": [
@@ -613,133 +610,6 @@
         ],
         "agendaHeading": "Programme",
         "agendaNote": "Programme provisoire. Les présentateurs, les sujets et les heures peuvent changer. Le programme définitif sera publié ici et transmis aux personnes inscrites avant l'événement.",
-        "agendaEmptyTitle": "Séances à confirmer",
-        "agendaEmptyBody": [
-          "Les conférenciers et les sujets des séances de ce Forum ne sont pas arrêtés. Rien n'est confirmé pour l'instant, donc rien n'est indiqué ici.",
-          "La journée se déroule en une seule série de séances, avec des pauses et le dîner, suivie d’une activité de réseautage. L’horaire complet sera publié sur cette page une fois établi, et transmis par courriel à toutes les personnes inscrites."
-        ],
-        "speakersHeading": "Conférenciers",
-        "speakersBody": [
-          "La liste des conférenciers est en cours de finalisation.",
-          "Les présentateurs proviennent des services de police, des partenaires frontaliers et du transport, des services de poursuite et des organismes communautaires qui travaillent directement sur ces dossiers. Les noms et les séances seront publiés ici au fur et à mesure des confirmations, et transmis aux personnes inscrites avant l'événement."
-        ],
-        "speakersContact": "",
-        "faqHeading": "Questions",
-        "faq": [
-          {
-            "q": "Combien coûte la participation ?",
-            "a": "Rien. Toutes les éditions de la série sont gratuites, et le dîner et les rafraîchissements sont inclus. Le transport et l'hébergement sont à vos frais."
-          },
-          {
-            "q": "Comment s’inscrire ?",
-            "a": "Cliquez sur le bouton d'inscription de la ville qui vous intéresse et remplissez le formulaire. Un courriel de confirmation vous sera envoyé. Les places sont limitées et attribuées dans l'ordre de réception des inscriptions, alors inscrivez-vous tôt."
-          },
-          {
-            "q": "Puis-je assister à plus d’une ville ?",
-            "a": "Oui. Chaque édition fait l'objet d'une inscription distincte. Les thèmes sont communs; le contenu régional diffère."
-          },
-          {
-            "q": "Faut-il être policier pour participer ?",
-            "a": "Non. Le Forum est ouvert à toutes les personnes figurant dans la section À qui s'adresse le Forum. Certaines séances peuvent être réservées aux forces de l'ordre; le cas échéant, cela est indiqué au programme définitif. Si vous n'êtes pas certain de pouvoir participer, écrivez-nous à info@ongia.ca et nous vous répondrons."
-          },
-          {
-            "q": "Les séances seront-elles enregistrées ou diffusées ?",
-            "a": "Non. Le Forum se tient en personne seulement. Les séances ne sont pas diffusées et aucun enregistrement n'est prévu, afin que les présentateurs puissent s'exprimer franchement."
-          },
-          {
-            "q": "Y a-t-il une attestation ?",
-            "a": "Oui. Les participants reçoivent une attestation de réussite du cours."
-          },
-          {
-            "q": "Le lieu est-il accessible ?",
-            "a": "Indiquez-nous vos besoins en matière d'accessibilité ou d'alimentation au moment de l'inscription et nous ferons le nécessaire avec l'établissement. Si vous avez une question précise sur le bâtiment, les salles ou les déplacements sur place, écrivez-nous avant de vous inscrire et nous obtiendrons une réponse de l'hôtel."
-          },
-          {
-            "q": "Des services de traduction sont-ils offerts ?",
-            "a": "Oui. Des services de traduction sont offerts au besoin. Indiquez-nous ce dont vous avez besoin au moment de l'inscription et nous ferons le nécessaire."
-          },
-          {
-            "q": "Les médias peuvent-ils assister au Forum ?",
-            "a": "Communiquez avec les organisateurs à l'avance. Certaines séances peuvent être fermées aux médias, et l'accès est accordé au cas par cas."
-          }
-        ],
-        "ctaHeading": "Gratuit. Places limitées.",
-        "ctaBody": "L'inscription se fait sur le site d'événements d'ONGIA, et ouvre à l'approche de la date de chaque Forum. Le lien paraît ici dès ce moment.",
-        "citiesHeading": "Trois forums par année. Un problème national.",
-        "citiesIntro": "Le Forum se tient trois fois par année dans différentes régions du pays. Chaque édition est un événement autonome d'une journée, et chacune fait l'objet d'une inscription distincte.",
-        "regionFallback": "chaque région hôte",
-        "hostHeading": "Accueillez le Forum dans votre ville",
-        "hostIntro": "Le Forum se tient trois fois par année, et nous choisissons les régions en fonction des besoins et de l'appui local. Si votre région devrait figurer sur la liste, faites-le-nous savoir.",
-        "hostNote": "Ce que vous nous transmettez est acheminé aux organisateurs d'ONGIA et versé à notre base de contacts afin que nous puissions faire un suivi avec vous au sujet du Forum et des éditions à venir. Nous ne vendrons pas vos coordonnées. Les envois sont traités par notre hébergeur Web, Netlify, sur des serveurs situés aux États-Unis, et votre adresse IP est consignée avec eux.",
-        "hostButton": "Envoyer la demande",
-        "hostThanksTitle": "Demande reçue",
-        "hostThanksBody": [
-          "Merci — votre demande est entre les mains des organisateurs d'ONGIA.",
-          "Nous les lisons toutes. Si nous tenons le Forum dans votre région, nous communiquerons avec vous au sujet de l'appui local et du lieu."
-        ],
-        "ui": {
-          "groupCode": "Code de groupe",
-          "bookBy": "Réservez avant le",
-          "skip": "Passer au contenu",
-          "menu": "Menu",
-          "scroll": "Défiler",
-          "nextEvent": "Prochaine édition",
-          "eventDetails": "Détails de l’événement",
-          "seeProgramme": "Voir le programme",
-          "announcementSoon": "Annonce à venir",
-          "regSoon": "Inscriptions à venir",
-          "openMaps": "Ouvrir dans Maps",
-          "hotelSite": "Site de l’hôtel",
-          "venue": "Lieu",
-          "theHotel": "L’hôtel",
-          "roomBlock": "Bloc de chambres pour les participants, au lieu du Forum.",
-          "series": "La série",
-          "contact": "Nous joindre",
-          "sendRequest": "Envoyer une demande",
-          "fName": "Votre nom",
-          "fEmail": "Courriel",
-          "fAgency": "Organisme ou organisation",
-          "fCity": "Ville et province",
-          "fWhy": "Pourquoi le Forum devrait-il se tenir dans votre ville ?",
-          "notFound": "Cette page a été déplacée ou n’a jamais existé.",
-          "thankYou": "Merci",
-          "lblDate": "Date",
-          "lblTime": "Heure",
-          "lblLocation": "Lieu",
-          "lblCost": "Coût",
-          "tba": "À annoncer",
-          "cityTba": "Ville à annoncer",
-          "datesTba": "Dates à annoncer",
-          "speakers": "Conférenciers",
-          "programme": "Programme",
-          "kForum": "Le Forum",
-          "kContent": "Contenu",
-          "kDelegates": "Participants",
-          "kDay": "La journée",
-          "kGetting": "S’y rendre",
-          "kStaying": "Hébergement",
-          "kPractical": "Aspects pratiques",
-          "coastToCoast": "D’un océan à l’autre",
-          "days": "jours",
-          "hrs": "h",
-          "mins": "min",
-          "freeToAttend": "Gratuit",
-          "editionLabel": "Édition {region}",
-          "editionHeading": "L’édition {region}",
-          "icsDetails": "Détails",
-          "navSeries": "La série",
-          "navAbout": "À propos",
-          "navTopics": "Sujets",
-          "navCities": "Villes",
-          "navVenue": "Lieu",
-          "navHotel": "Hôtel",
-          "navFaq": "Questions",
-          "networking": "Réseautage",
-          "readBio": "Lire la biographie",
-          "navDay": "La journée",
-          "detailsSoon": "Détails à venir"
-        },
-        "speakersMore": "D’autres conférenciers sont en voie d’être confirmés et seront ajoutés ici.",
         "agenda": [
           {
             "time": "08:00",
@@ -823,9 +693,173 @@
             "title": "Activité de réseautage"
           }
         ],
+        "faqHeading": "Questions",
+        "faq": [
+          {
+            "q": "Combien coûte la participation ?",
+            "a": "Rien. Toutes les éditions de la série sont gratuites, et le dîner et les rafraîchissements sont inclus. Le transport et l'hébergement sont à vos frais."
+          },
+          {
+            "q": "Comment s’inscrire ?",
+            "a": "Cliquez sur le bouton d'inscription de la ville qui vous intéresse et remplissez le formulaire. Un courriel de confirmation vous sera envoyé. Les places sont limitées et attribuées dans l'ordre de réception des inscriptions, alors inscrivez-vous tôt."
+          },
+          {
+            "q": "Puis-je assister à plus d’une ville ?",
+            "a": "Oui. Chaque édition fait l'objet d'une inscription distincte. Les thèmes sont communs; le contenu régional diffère."
+          },
+          {
+            "q": "Faut-il être policier pour participer ?",
+            "a": "Non. Le Forum est ouvert à toutes les personnes figurant dans la section À qui s'adresse le Forum. Certaines séances peuvent être réservées aux forces de l'ordre; le cas échéant, cela est indiqué au programme définitif. Si vous n'êtes pas certain de pouvoir participer, écrivez-nous à info@ongia.ca et nous vous répondrons."
+          },
+          {
+            "q": "Les séances seront-elles enregistrées ou diffusées ?",
+            "a": "Non. Le Forum se tient en personne seulement. Les séances ne sont pas diffusées et aucun enregistrement n'est prévu, afin que les présentateurs puissent s'exprimer franchement."
+          },
+          {
+            "q": "Y a-t-il une attestation ?",
+            "a": "Oui. Les participants reçoivent une attestation de réussite du cours."
+          },
+          {
+            "q": "Le lieu est-il accessible ?",
+            "a": "Indiquez-nous vos besoins en matière d'accessibilité ou d'alimentation au moment de l'inscription et nous ferons le nécessaire avec l'établissement. Si vous avez une question précise sur le bâtiment, les salles ou les déplacements sur place, écrivez-nous avant de vous inscrire et nous obtiendrons une réponse de l'hôtel."
+          },
+          {
+            "q": "Des services de traduction sont-ils offerts ?",
+            "a": "Oui. Des services de traduction sont offerts au besoin. Indiquez-nous ce dont vous avez besoin au moment de l'inscription et nous ferons le nécessaire."
+          },
+          {
+            "q": "Les médias peuvent-ils assister au Forum ?",
+            "a": "Communiquez avec les organisateurs à l'avance. Certaines séances peuvent être fermées aux médias, et l'accès est accordé au cas par cas."
+          }
+        ],
+        "ctaHeading": "Gratuit. Places limitées.",
+        "ctaBody": "L'inscription se fait sur le site d'événements d'ONGIA, et ouvre à l'approche de la date de chaque Forum. Le lien paraît ici dès ce moment.",
+        "speakersHeading": "Conférenciers",
+        "speakersBody": [
+          "La liste des conférenciers est en cours de finalisation.",
+          "Les présentateurs proviennent des services de police, des partenaires frontaliers et du transport, des services de poursuite et des organismes communautaires qui travaillent directement sur ces dossiers. Les noms et les séances seront publiés ici au fur et à mesure des confirmations, et transmis aux personnes inscrites avant l'événement."
+        ],
+        "speakersContact": "",
+        "agendaEmptyTitle": "Séances à confirmer",
+        "agendaEmptyBody": [
+          "Les conférenciers et les sujets des séances de ce Forum ne sont pas arrêtés. Rien n'est confirmé pour l'instant, donc rien n'est indiqué ici.",
+          "La journée se déroule en une seule série de séances, avec des pauses et le dîner, suivie d’une activité de réseautage. L’horaire complet sera publié sur cette page une fois établi, et transmis par courriel à toutes les personnes inscrites."
+        ],
+        "hostHeading": "Accueillez le Forum dans votre ville",
+        "hostIntro": "Le Forum se tient trois fois par année, et nous choisissons les régions en fonction des besoins et de l'appui local. Si votre région devrait figurer sur la liste, faites-le-nous savoir.",
+        "hostNote": "Ce que vous nous transmettez est acheminé aux organisateurs d'ONGIA et versé à notre base de contacts afin que nous puissions faire un suivi avec vous au sujet du Forum et des éditions à venir. Nous ne vendrons pas vos coordonnées. Les envois sont traités par notre hébergeur Web, Netlify, sur des serveurs situés aux États-Unis, et votre adresse IP est consignée avec eux.",
+        "hostButton": "Envoyer la demande",
+        "hostThanksTitle": "Demande reçue",
+        "hostThanksBody": [
+          "Merci — votre demande est entre les mains des organisateurs d'ONGIA.",
+          "Nous les lisons toutes. Si nous tenons le Forum dans votre région, nous communiquerons avec vous au sujet de l'appui local et du lieu."
+        ],
+        "regionFallback": "chaque région hôte",
+        "heroMeta": "Un symposium gratuit d'une journée · Trois Forums par année · D'un océan à l'autre",
+        "footLegal": "Présenté à titre d'activité de formation et d'éducation sans but lucratif.",
+        "citiesHeading": "Trois forums par année. Un problème national.",
+        "citiesIntro": "Le Forum se tient trois fois par année dans différentes régions du pays. Chaque édition est un événement autonome d'une journée, et chacune fait l'objet d'une inscription distincte.",
+        "notifyCta": "M'avertir",
+        "notifyHeading": "Prévenez-moi dès l'annonce",
+        "notifyBody": "Laissez votre courriel et nous vous écrirons dès que la ville et la date seront fixées.",
+        "notifyButton": "M'avertir",
+        "notifyBack": "Retour",
+        "notifyNote": "Nous l'utiliserons uniquement pour vous informer au sujet de ce Forum.",
+        "notifyThanksTitle": "Vous êtes sur la liste",
+        "notifyThanksBody": [
+          "Merci — nous vous écrirons dès que ce Forum aura une ville et une date.",
+          "Entre-temps, les Forums qui ont déjà une date figurent sur la page d'accueil, et les inscriptions ouvrent à l'approche de la date de chacun."
+        ],
+        "speakersMore": "D’autres conférenciers sont en voie d’être confirmés et seront ajoutés ici.",
         "agendaShapeHeading": "Le déroulement de la journée",
         "agendaShapeNote": "Chaque Forum suit le même déroulement : des séances, deux tables rondes, des pauses et un dîner servis sur place. Les conférenciers et les sujets sont établis ville par ville et figurent sur la page de chaque événement.",
-        "agendaShapeLink": "Voir le programme de {city}"
+        "agendaShapeLink": "Voir le programme de {city}",
+        "ui": {
+          "groupCode": "Code de groupe",
+          "bookBy": "Réservez avant le",
+          "skip": "Passer au contenu",
+          "menu": "Menu",
+          "scroll": "Défiler",
+          "nextEvent": "Prochaine édition",
+          "eventDetails": "Détails de l’événement",
+          "seeProgramme": "Voir le programme",
+          "announcementSoon": "Annonce à venir",
+          "regSoon": "Inscriptions à venir",
+          "openMaps": "Ouvrir dans Maps",
+          "hotelSite": "Site de l’hôtel",
+          "venue": "Lieu",
+          "theHotel": "L’hôtel",
+          "roomBlock": "Bloc de chambres pour les participants, au lieu du Forum.",
+          "series": "La série",
+          "contact": "Nous joindre",
+          "sendRequest": "Envoyer une demande",
+          "fName": "Votre nom",
+          "fEmail": "Courriel",
+          "fAgency": "Organisme ou organisation",
+          "fCity": "Ville et province",
+          "fWhy": "Pourquoi le Forum devrait-il se tenir dans votre ville ?",
+          "notFound": "Cette page a été déplacée ou n’a jamais existé.",
+          "thankYou": "Merci",
+          "lblDate": "Date",
+          "lblTime": "Heure",
+          "lblLocation": "Lieu",
+          "lblCost": "Coût",
+          "tba": "À annoncer",
+          "cityTba": "Ville à annoncer",
+          "datesTba": "Dates à annoncer",
+          "speakers": "Conférenciers",
+          "programme": "Programme",
+          "kForum": "Le Forum",
+          "kContent": "Contenu",
+          "kDelegates": "Participants",
+          "kDay": "La journée",
+          "kGetting": "S’y rendre",
+          "kStaying": "Hébergement",
+          "kPractical": "Aspects pratiques",
+          "coastToCoast": "D’un océan à l’autre",
+          "days": "jours",
+          "hrs": "h",
+          "mins": "min",
+          "freeToAttend": "Gratuit",
+          "editionLabel": "Édition {region}",
+          "editionHeading": "L’édition {region}",
+          "icsDetails": "Détails",
+          "navSeries": "La série",
+          "navAbout": "À propos",
+          "navTopics": "Sujets",
+          "navCities": "Villes",
+          "navVenue": "Lieu",
+          "navHotel": "Hôtel",
+          "navFaq": "Questions",
+          "networking": "Réseautage",
+          "readBio": "Lire la biographie",
+          "navDay": "La journée",
+          "detailsSoon": "Détails à venir",
+          "tbd": "À déterminer",
+          "langLabel": "Langue",
+          "navLabel": "Principale",
+          "bandLabel": "L'essentiel de l'événement",
+          "photosOf": "Photos de",
+          "lightboxLabel": "Visionneuse de photos",
+          "lightboxClose": "Fermer la photo",
+          "lightboxPrev": "Photo précédente",
+          "lightboxNext": "Photo suivante",
+          "countdownLabel": "Temps restant avant le Forum de {city}",
+          "tbdMark": "À venir",
+          "hpLabel": "Laissez ce champ vide",
+          "nfTitle1": "Page",
+          "nfTitle2": "introuvable",
+          "thxTitle1": "Demande",
+          "thxTitle2": "reçue",
+          "perNight": "par nuit",
+          "roomBlockLead": "Besoin d'une chambre ? Un bloc de chambres pour les délégués est retenu ici à",
+          "roomBlockLink": "voir la section hôtel"
+        },
+        "navHome": "Accueil",
+        "navRegister": "Inscription",
+        "backToForum": "Retour au Forum",
+        "chooseCity": "Choisissez votre ville",
+        "addToCalendar": "Ajouter au calendrier"
       },
       "events": {
         "victoria": {
