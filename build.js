@@ -522,6 +522,19 @@ function navBar(links, cta, altPath) {
 </header>`;
 }
 
+/* A city with no page of its own is a dead end on the hub: the card says what
+   is still coming and then stops. Where ONGIA has a page people can subscribe
+   on, point at it — one list, in ONGIA's own database, rather than a second
+   one collected here that somebody has to copy across. site.notifyUrl covers
+   every such city (and is per-language, so the French card goes to the French
+   page); an event can carry its own notifyUrl to override. Leave both empty
+   and no button is rendered. */
+const notifyButton = (ev) => {
+  const url = (ev && ev.notifyUrl) || SITE.notifyUrl || '';
+  if (!url) return '';
+  return `<a class="btn btn--ghost btn--sm" href="${attr(url)}" target="_blank" rel="noopener">${esc(C.notifyCta || 'Get notified')}</a>`;
+};
+
 /** Primary call to action. Falls back to a "coming soon" state when no URL is set. */
 function registerButton(ev, { size = '', block = false } = {}) {
   const cls = `btn btn--primary${size ? ' btn--' + size : ''}${block ? ' btn--block' : ''}`;
@@ -992,7 +1005,7 @@ function citiesSection(current) {
                 ev.date
                   ? U("detailsSoon", "Details to come")
                   : U("announcementSoon", "Announcement soon")
-              )}</span>`
+              )}</span>${notifyButton(ev)}`
         }
       </p>
     </article>`;

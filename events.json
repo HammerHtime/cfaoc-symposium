@@ -9,6 +9,7 @@
     "description": "A free one-day symposium on organized crime at Canada's ports, airports and land borders, for police, border and transport partners, prosecutors, corrections, analysts and community partners. Three Forums a year, across the country.",
     "organizerName": "Organizations for National Gang Information & Awareness (ONGIA)",
     "organizerUrl": "https://www.ongia.org",
+    "notifyUrl": "https://www.ongia.org/event-list",
     "contactEmail": "info@ongia.ca",
     "twitterHandle": "",
     "googleAnalyticsId": ""
@@ -538,7 +539,8 @@
       "site": {
         "description": "Un symposium gratuit d'une journée sur le crime organisé dans les ports, aéroports et postes frontaliers du Canada, destiné aux services de police, aux partenaires frontaliers et du transport, aux procureurs, aux services correctionnels, aux analystes et aux organismes communautaires. Trois forums par année, partout au pays.",
         "seriesLabel": "Symposium national",
-        "tagline": "Sécuriser les portes d'entrée et les frontières d'un océan à l'autre"
+        "tagline": "Sécuriser les portes d'entrée et les frontières d'un océan à l'autre",
+        "notifyUrl": "https://www.ongia.org/fr/event-list"
       },
       "content": {
         "aboutHeading": "À propos du Forum",
