@@ -1226,7 +1226,14 @@ function eventPage(ev) {
     { href: '#faq', label: U("navFaq","FAQ") },
   ];
 
-  const desc = `${SITE.name}: a free one-day symposium in ${ev.city}, ${ev.province} on ${fmtLong(ev.date)} at ${ev.venue.name}. ${SITE.tagline}.`;
+  /* What Google and a pasted link show for this city. It was an English
+     sentence built in code, so the French page advertised itself in English. */
+  const desc = (C.eventDescription || '{name}: a free one-day symposium in {city} on {date} at {venue}. {tagline}.')
+    .replace('{name}', SITE.name)
+    .replace('{city}', `${ev.city}, ${ev.province}`)
+    .replace('{date}', fmtLong(ev.date))
+    .replace('{venue}', ev.venue.name)
+    .replace('{tagline}', SITE.tagline);
 
   return (
     head({

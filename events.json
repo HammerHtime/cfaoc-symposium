@@ -232,6 +232,7 @@
     "regionFallback": "each host region",
     "heroMeta": "A free one-day symposium · Three Forums a year · Coast to coast",
     "footLegal": "Hosted as a non-profit training and education event.",
+    "eventDescription": "{name}: a free one-day symposium in {city} on {date} at {venue}. {tagline}.",
     "citiesHeading": "Three Forums a year. One national problem.",
     "citiesIntro": "The Forum runs three times a year in different regions of the country. Each is a standalone one-day event, and each is registered separately.",
     "notifyCta": "Get notified",
@@ -536,7 +537,8 @@
     "fr": {
       "site": {
         "description": "Un symposium gratuit d'une journée sur le crime organisé dans les ports, aéroports et postes frontaliers du Canada, destiné aux services de police, aux partenaires frontaliers et du transport, aux procureurs, aux services correctionnels, aux analystes et aux organismes communautaires. Trois forums par année, partout au pays.",
-        "seriesLabel": "Symposium national"
+        "seriesLabel": "Symposium national",
+        "tagline": "Sécuriser les portes d'entrée et les frontières d'un océan à l'autre"
       },
       "content": {
         "aboutHeading": "À propos du Forum",
@@ -757,6 +759,7 @@
         "regionFallback": "chaque région hôte",
         "heroMeta": "Un symposium gratuit d'une journée · Trois Forums par année · D'un océan à l'autre",
         "footLegal": "Présenté à titre d'activité de formation et d'éducation sans but lucratif.",
+        "eventDescription": "{name} : un symposium gratuit d'une journée à {city}, le {date}, à {venue}. {tagline}.",
         "citiesHeading": "Trois forums par année. Un problème national.",
         "citiesIntro": "Le Forum se tient trois fois par année dans différentes régions du pays. Chaque édition est un événement autonome d'une journée, et chacune fait l'objet d'une inscription distincte.",
         "notifyCta": "M'avertir",
