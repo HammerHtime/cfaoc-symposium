@@ -88,56 +88,50 @@
     "agendaNote": "Draft program. Presenters, topics and times are subject to change. The final program is posted here and sent to registered delegates before the event.",
     "agenda": [
       {
-        "time": "08:00",
+        "time": "07:00",
         "end": "08:30",
-        "title": "Coffee service and pastries"
+        "title": "Registration and coffee"
       },
       {
-        "time": "08:30",
-        "end": "08:35",
+        "time": "09:00",
+        "end": "09:05",
         "title": "Welcome remarks"
       },
       {
-        "time": "08:35",
-        "end": "09:15",
+        "time": "09:05",
+        "end": "09:50",
         "title": "Session",
         "variable": true
       },
       {
-        "time": "09:15",
-        "end": "10:00",
+        "time": "09:50",
+        "end": "10:35",
         "title": "Session",
         "variable": true
       },
       {
-        "time": "10:00",
-        "end": "10:15",
+        "time": "10:35",
+        "end": "10:50",
         "title": "Coffee break"
       },
       {
-        "time": "10:15",
-        "end": "11:00",
+        "time": "10:50",
+        "end": "11:35",
         "title": "Session",
         "variable": true
       },
       {
-        "time": "11:00",
-        "end": "12:00",
+        "time": "11:35",
+        "end": "12:30",
         "title": "Discussion panel"
       },
       {
-        "time": "12:00",
-        "end": "13:00",
+        "time": "12:30",
+        "end": "13:30",
         "title": "Lunch"
       },
       {
-        "time": "13:00",
-        "end": "13:45",
-        "title": "Session",
-        "variable": true
-      },
-      {
-        "time": "13:45",
+        "time": "13:30",
         "end": "14:15",
         "title": "Session",
         "variable": true
@@ -150,22 +144,22 @@
       },
       {
         "time": "15:00",
-        "end": "15:20",
+        "end": "15:15",
         "title": "Coffee break"
       },
       {
-        "time": "15:20",
-        "end": "16:20",
+        "time": "15:15",
+        "end": "15:55",
         "title": "Discussion panel"
       },
       {
-        "time": "16:20",
-        "end": "16:30",
+        "time": "15:55",
+        "end": "16:00",
         "title": "Closing remarks"
       },
       {
-        "time": "16:30",
-        "end": "18:30",
+        "time": "16:00",
+        "end": "18:00",
         "title": "Networking social"
       }
     ],
@@ -445,8 +439,8 @@
       "regionPhrase": "the west coast of Canada",
       "date": "",
       "dateNote": "Fall 2027",
-      "startTime": "08:00",
-      "endTime": "16:30",
+      "startTime": "07:00",
+      "endTime": "16:00",
       "timezone": "America/Vancouver",
       "timezoneLabel": "PT",
       "cost": "Free",
@@ -466,8 +460,8 @@
       },
       "hotel": null,
       "sortDate": "2027-10",
-      "networkingStart": "16:30",
-      "networkingEnd": "18:30"
+      "networkingStart": "16:00",
+      "networkingEnd": "18:00"
     },
     {
       "slug": "",
@@ -477,8 +471,8 @@
       "provinceName": "",
       "regionLabel": "Central Canada",
       "date": "2027-03-25",
-      "startTime": "08:00",
-      "endTime": "16:30",
+      "startTime": "07:00",
+      "endTime": "16:00",
       "timezoneLabel": "ET",
       "cost": "Free",
       "registerUrl": "",
@@ -498,8 +492,8 @@
       "hotel": null,
       "timezone": "America/Toronto",
       "regionPhrase": "central Canada",
-      "networkingStart": "16:30",
-      "networkingEnd": "18:30"
+      "networkingStart": "16:00",
+      "networkingEnd": "18:00"
     },
     {
       "slug": "",
@@ -509,8 +503,8 @@
       "provinceName": "",
       "regionLabel": "Atlantic Canada",
       "date": "2027-03-31",
-      "startTime": "08:00",
-      "endTime": "16:30",
+      "startTime": "07:00",
+      "endTime": "16:00",
       "timezoneLabel": "AT",
       "cost": "Free",
       "registerUrl": "",
@@ -518,20 +512,38 @@
       "registerNote": "",
       "blurb": "Planned focus: the Atlantic gateway. East Coast ports, the marine approach, and the movement of goods inland from the seaboard.",
       "venue": {
-        "name": "",
-        "street": "",
-        "city": "",
-        "region": "",
-        "postalCode": "",
+        "name": "Delta Hotels by Marriott Beauséjour",
+        "street": "750 Main Street",
+        "city": "Moncton",
+        "region": "NB",
+        "postalCode": "E1C 1E6",
         "country": "Canada",
-        "notes": "",
-        "website": ""
+        "notes": "On Main Street in downtown Moncton, within walking distance of the downtown core. Contact the hotel directly about parking options and rates.",
+        "website": "https://www.marriott.com/en-us/hotels/yqmdr-delta-hotels-beausejour/overview/"
       },
-      "hotel": null,
+      "hotel": {
+        "name": "Delta Hotels by Marriott Beauséjour",
+        "rate": "$304",
+        "rateUnit": "per night",
+        "rateNote": "Plus 3.5% Municipal Accommodation Tax and 15% HST, and subject to availability.",
+        "groupCode": "",
+        "bookBy": "2027-03-09",
+        "bookingUrl": "",
+        "bookingLabel": "",
+        "intro": "The Forum is held at the Delta Beauséjour, and a block of rooms is held there at a delegate rate for anyone travelling in. The booking link is posted here once the hotel issues it.",
+        "highlights": [
+          "The Forum runs in the same building, so there is no travel on the day",
+          "On Main Street in downtown Moncton, close to restaurants and the downtown core",
+          "Greater Moncton Roméo LeBlanc International Airport (YQM) is a short drive east of downtown",
+          "Ask the hotel about parking, accessibility and on-site facilities when you book"
+        ],
+        "photoCredit": "",
+        "captions": {}
+      },
       "timezone": "America/Halifax",
       "regionPhrase": "Atlantic Canada",
-      "networkingStart": "16:30",
-      "networkingEnd": "18:30"
+      "networkingStart": "16:00",
+      "networkingEnd": "18:00"
     }
   ],
   "i18n": {
@@ -616,56 +628,50 @@
         "agendaNote": "Programme provisoire. Les présentateurs, les sujets et les heures peuvent changer. Le programme définitif sera publié ici et transmis aux personnes inscrites avant l'événement.",
         "agenda": [
           {
-            "time": "08:00",
+            "time": "07:00",
             "end": "08:30",
-            "title": "Café et viennoiseries"
+            "title": "Inscription et café"
           },
           {
-            "time": "08:30",
-            "end": "08:35",
+            "time": "09:00",
+            "end": "09:05",
             "title": "Mot de bienvenue"
           },
           {
-            "time": "08:35",
-            "end": "09:15",
+            "time": "09:05",
+            "end": "09:50",
             "title": "Séance",
             "variable": true
           },
           {
-            "time": "09:15",
-            "end": "10:00",
+            "time": "09:50",
+            "end": "10:35",
             "title": "Séance",
             "variable": true
           },
           {
-            "time": "10:00",
-            "end": "10:15",
+            "time": "10:35",
+            "end": "10:50",
             "title": "Pause-café"
           },
           {
-            "time": "10:15",
-            "end": "11:00",
+            "time": "10:50",
+            "end": "11:35",
             "title": "Séance",
             "variable": true
           },
           {
-            "time": "11:00",
-            "end": "12:00",
+            "time": "11:35",
+            "end": "12:30",
             "title": "Table ronde"
           },
           {
-            "time": "12:00",
-            "end": "13:00",
+            "time": "12:30",
+            "end": "13:30",
             "title": "Dîner"
           },
           {
-            "time": "13:00",
-            "end": "13:45",
-            "title": "Séance",
-            "variable": true
-          },
-          {
-            "time": "13:45",
+            "time": "13:30",
             "end": "14:15",
             "title": "Séance",
             "variable": true
@@ -678,22 +684,22 @@
           },
           {
             "time": "15:00",
-            "end": "15:20",
+            "end": "15:15",
             "title": "Pause-café"
           },
           {
-            "time": "15:20",
-            "end": "16:20",
+            "time": "15:15",
+            "end": "15:55",
             "title": "Table ronde"
           },
           {
-            "time": "16:20",
-            "end": "16:30",
+            "time": "15:55",
+            "end": "16:00",
             "title": "Mot de la fin"
           },
           {
-            "time": "16:30",
-            "end": "18:30",
+            "time": "16:00",
+            "end": "18:00",
             "title": "Activité de réseautage"
           }
         ],
@@ -1033,7 +1039,20 @@
         "atlantic-canada": {
           "regionLabel": "Canada atlantique",
           "regionPhrase": "le Canada atlantique",
-          "blurb": "Objectif envisagé : la porte d'entrée de l'Atlantique — ports de la côte est, approche maritime, et l'acheminement des produits vers l'intérieur du pays."
+          "blurb": "Objectif envisagé : la porte d'entrée de l'Atlantique — ports de la côte est, approche maritime, et l'acheminement des produits vers l'intérieur du pays.",
+          "venue": {
+            "notes": "Sur la rue Main, au centre-ville de Moncton, à distance de marche du centre-ville. Communiquez directement avec l'hôtel au sujet du stationnement et des tarifs."
+          },
+          "hotel": {
+            "rateNote": "Plus la taxe municipale d'hébergement de 3,5 % et la TVH de 15 %, selon les disponibilités.",
+            "intro": "Le Forum se tient au Delta Beauséjour, où un bloc de chambres est réservé à un tarif pour les délégués. Le lien de réservation sera affiché ici dès que l'hôtel le fournira.",
+            "highlights": [
+              "Le Forum se déroule dans le même immeuble : aucun déplacement le jour même",
+              "Sur la rue Main, au centre-ville de Moncton, près des restaurants et du centre-ville",
+              "L'aéroport international Roméo-LeBlanc du Grand Moncton (YQM) est à courte distance en voiture à l'est du centre-ville",
+              "Renseignez-vous auprès de l'hôtel sur le stationnement, l'accessibilité et les installations au moment de réserver"
+            ]
+          }
         },
         "west-coast": {
           "regionLabel": "Côte ouest",
