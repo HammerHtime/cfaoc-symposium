@@ -21,6 +21,13 @@ write('test-city.json', { event: { slug: 'test-city', status: 'open', city: 'Tes
   regionLabel: 'Test Region', date: '2027-05-12', startTime: '08:30', endTime: '16:00', registerUrl: 'https://www.ongia.org/event-details/test', venue: { name: 'Test Hall', city: 'Testville', region: 'NS', country: 'Canada' },
   hotel: { name: 'Test Hotel', rate: '$199', bookingUrl: 'https://example.com/book' }, speakers: [{ name: 'Third Speaker', org: 'Third Agency' }], agenda: [{ time: '08:30', end: '09:00', title: 'Welcome' }] },
   fr: { speakers: [{ name: 'Third Speaker', org: 'Third Agency' }] } });
+/* A city the site already carries as a "tba" placeholder. It merges only if the placeholder's page name
+   matches the desk's — events.json keys a slug-less event on its regionLabel, so an empty slug here would
+   append a SECOND Toronto and leave the placeholder behind, with no preview image on the new page. */
+write('toronto.json', { event: { slug: 'toronto', status: 'open', city: 'Toronto', province: 'ON', provinceName: 'Ontario',
+  timezone: 'America/Toronto', timezoneLabel: 'ET', regionLabel: 'Central Canada', date: '2027-03-25', startTime: '07:00', endTime: '16:30',
+  registerUrl: 'https://www.ongia.org/event-details/test-toronto', venue: { name: 'W Hotel Toronto', city: 'Toronto', region: 'ON', country: 'Canada' } },
+  fr: {} });
 execFileSync(process.execPath, ['build.js'], { cwd: tmp, stdio: 'ignore' });
 
 let pass = 0, fail = 0;
@@ -35,6 +42,12 @@ ok('French: the English where there is none yet', vicFr.includes('Only English.'
 ok('a city the site never had gets its own page, in both languages', read('test-city/index.html').includes('Testville') && read('fr/test-city/index.html').includes('Testville'));
 ok('and its own card on the home page', hub.includes('Testville'));
 ok('the hand-written cities are still there', hub.includes('Toronto') && hub.includes('Moncton'));
+const tor = read('toronto/index.html');
+ok('announcing a placeholder city merges into it rather than adding a second card',
+  (hub.match(/class="city__name">Toronto/g) || []).length === 1);
+ok('and the page finds the preview image already generated for it',
+  tor.includes('assets/og/toronto.png') && fs.existsSync(path.join(tmp, 'dist/assets/og/toronto.png')));
+ok('the placeholder\'s French survives the merge', read('fr/toronto/index.html').includes('Centre du Canada'));
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

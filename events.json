@@ -464,7 +464,7 @@
       "networkingEnd": "18:00"
     },
     {
-      "slug": "",
+      "slug": "toronto",
       "status": "tba",
       "city": "Toronto",
       "province": "ON",
@@ -496,7 +496,7 @@
       "networkingEnd": "18:00"
     },
     {
-      "slug": "",
+      "slug": "moncton",
       "status": "tba",
       "city": "Moncton",
       "province": "NB",
@@ -1031,12 +1031,12 @@
           ],
           "seriesLabel": "Symposium de l’Ouest"
         },
-        "central-canada": {
+        "toronto": {
           "regionLabel": "Centre du Canada",
           "regionPhrase": "le centre du Canada",
           "blurb": "Objectif envisagé : le corridor frontalier et routier — postes frontaliers, transport ferroviaire, fret aérien, et les routes de trafic qui traversent le centre du pays."
         },
-        "atlantic-canada": {
+        "moncton": {
           "regionLabel": "Canada atlantique",
           "regionPhrase": "le Canada atlantique",
           "blurb": "Objectif envisagé : la porte d'entrée de l'Atlantique — ports de la côte est, approche maritime, et l'acheminement des produits vers l'intérieur du pays.",
