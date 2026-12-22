@@ -529,10 +529,10 @@ function navBar(links, cta, altPath) {
    every such city (and is per-language, so the French card goes to the French
    page); an event can carry its own notifyUrl to override. Leave both empty
    and no button is rendered. */
-const notifyButton = (ev) => {
+const notifyButton = (ev, { size = 'sm' } = {}) => {
   const url = (ev && ev.notifyUrl) || SITE.notifyUrl || '';
   if (!url) return '';
-  return `<a class="btn btn--ghost btn--sm" href="${attr(url)}" target="_blank" rel="noopener">${esc(C.notifyCta || 'Get notified')}</a>`;
+  return `<a class="btn btn--ghost${size ? ' btn--' + size : ''}" href="${attr(url)}" target="_blank" rel="noopener">${esc(C.notifyCta || 'Get notified')}</a>`;
 };
 
 /** Primary call to action. Falls back to a "coming soon" state when no URL is set. */
@@ -830,7 +830,26 @@ function programmeSection(ev, opts) {
 
 function venueSection(ev) {
   const v = ev.venue;
-  if (!v || !v.name) return '';
+  const cal = ev.date
+    ? `<a class="btn btn--ghost" href="${attr(LANG.prefix)}/${attr(ev.slug)}/${attr(ev.slug)}.ics" download>${esc(C.addToCalendar || 'Add to calendar')}</a>`
+    : '';
+  /* The city's page goes up as soon as the date is set, which is before the
+     hotel is signed. Say "to be announced" in place rather than dropping the
+     section, so the reader learns the venue is pending instead of wondering
+     whether the page is simply unfinished. */
+  const body = (v && v.name)
+    ? `<h3 class="venue__name">${esc(v.name)}</h3>
+          <address class="venue__addr">${esc(venueLine(v))}</address>
+          ${v.notes ? `<p>${esc(v.notes)}</p>` : ''}
+          <p class="venue__links">
+            <a class="btn btn--ghost" href="${attr(mapsUrl(v))}" target="_blank" rel="noopener">${esc(U("openMaps","Open in Maps"))}</a>
+            ${v.website ? `<a class="btn btn--ghost" href="${attr(v.website)}" target="_blank" rel="noopener">${esc(U("hotelSite","Hotel website"))}</a>` : ''}
+            ${cal}
+          </p>
+          ${ev.hotel && ev.hotel.rate ? `<p class="venue__hotel">${esc(U("roomBlockLead","Staying over? A delegate room block is held here at"))} <strong>${esc(ev.hotel.rate)} ${esc(ev.hotel.rateUnit || U("perNight","per night"))}</strong> — <a href="#hotel">${esc(U("roomBlockLink","see the hotel section"))}</a>.</p>` : ''}`
+    : `<h3 class="venue__name">${esc(U("venueTba","Venue to be announced"))}</h3>
+          <p>${esc(U("venueTbaBody","The host hotel is being confirmed. The address, travel notes and room block are posted here as soon as the agreement is signed."))}</p>
+          ${cal ? `<p class="venue__links">${cal}</p>` : ''}`;
   return `<section class="section section--alt" id="venue">
   <div class="wrap">
     <div class="cols">
@@ -840,15 +859,7 @@ function venueSection(ev) {
       </div>
       <div class="cols__main">
         <div class="venue">
-          <h3 class="venue__name">${esc(v.name)}</h3>
-          <address class="venue__addr">${esc(venueLine(v))}</address>
-          ${v.notes ? `<p>${esc(v.notes)}</p>` : ''}
-          <p class="venue__links">
-            <a class="btn btn--ghost" href="${attr(mapsUrl(v))}" target="_blank" rel="noopener">${esc(U("openMaps","Open in Maps"))}</a>
-            ${v.website ? `<a class="btn btn--ghost" href="${attr(v.website)}" target="_blank" rel="noopener">${esc(U("hotelSite","Hotel website"))}</a>` : ''}
-            ${ev.date ? `<a class="btn btn--ghost" href="${attr(LANG.prefix)}/${attr(ev.slug)}/${attr(ev.slug)}.ics" download>${esc(C.addToCalendar || 'Add to calendar')}</a>` : ''}
-          </p>
-          ${ev.hotel && ev.hotel.rate ? `<p class="venue__hotel">${esc(U("roomBlockLead","Staying over? A delegate room block is held here at"))} <strong>${esc(ev.hotel.rate)} ${esc(ev.hotel.rateUnit || U("perNight","per night"))}</strong> — <a href="#hotel">${esc(U("roomBlockLink","see the hotel section"))}</a>.</p>` : ''}
+          ${body}
         </div>
       </div>
     </div>
@@ -998,7 +1009,7 @@ function citiesSection(current) {
         ${live ? `<a class="btn btn--ghost" href="${attr(eventPath(ev))}">${esc(U("eventDetails","Event details"))}</a>` : ''}
         ${
           live
-            ? registerButton(ev, { size: 'sm' })
+            ? registerButton(ev, { size: 'sm' }) + (hasRegistration(ev) ? '' : notifyButton(ev))
             /* A dated city is announced already; what is still coming is the
                venue and the registration link. Say the accurate thing. */
             : `<span class="tag">${esc(
@@ -1235,7 +1246,9 @@ function eventPage(ev) {
     ...(hasOwnProgramme(ev) ? [] : [{ href: '#themes', label: U("navTopics","Topics") }]),
     { href: '#programme', label: U("programme","Program") },
     { href: '#venue', label: U("navVenue","Venue") },
-    { href: '#hotel', label: U("navHotel","Hotel") },
+    /* hotelSection() renders nothing until a hotel is named, so linking to
+       #hotel unconditionally gave a city with no hotel yet a dead anchor. */
+    ...(ev.hotel && ev.hotel.name ? [{ href: '#hotel', label: U("navHotel","Hotel") }] : []),
     { href: '#faq', label: U("navFaq","FAQ") },
   ];
 
@@ -1245,7 +1258,7 @@ function eventPage(ev) {
     .replace('{name}', SITE.name)
     .replace('{city}', `${ev.city}, ${ev.province}`)
     .replace('{date}', fmtLong(ev.date))
-    .replace('{venue}', ev.venue.name)
+    .replace('{venue}', (ev.venue && ev.venue.name) || U("venueTba","Venue to be announced"))
     .replace('{tagline}', SITE.tagline);
 
   return (
@@ -1269,9 +1282,10 @@ function eventPage(ev) {
       <p class="hero__nextdate">${esc(fmtLong(ev.date))}</p>
       <p class="hero__nexttime">${esc(timeLine(ev))}</p>
       ${networkingLine(ev) ? `<p class="hero__nexttime hero__nextextra">${esc(networkingLine(ev))}</p>` : ''}
-      <p class="hero__nextvenue">${esc(ev.venue.name)}</p>
+      <p class="hero__nextvenue">${esc((ev.venue && ev.venue.name) || U("venueTba","Venue to be announced"))}</p>
       <div class="hero__actions">
         ${registerButton(ev)}
+        ${hasRegistration(ev) ? '' : notifyButton(ev, { size: '' })}
         <a class="btn btn--ghost" href="#programme">${esc(U("seeProgramme","See the program"))}</a>
       </div>
       ${countdown(ev)}
@@ -1338,18 +1352,31 @@ function eventJsonLd(ev) {
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     isAccessibleForFree: true,
     url: eventUrl(ev),
-    location: {
-      '@type': 'Place',
-      name: v.name,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: v.street,
-        addressLocality: v.city,
-        addressRegion: v.region,
-        postalCode: v.postalCode,
-        addressCountry: 'CA',
-      },
-    },
+    /* Before the hotel is signed the city is the only true location; an empty
+       streetAddress would be a worse answer to a search engine than none. */
+    location: (v && v.name)
+      ? {
+          '@type': 'Place',
+          name: v.name,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: v.street,
+            addressLocality: v.city,
+            addressRegion: v.region,
+            postalCode: v.postalCode,
+            addressCountry: 'CA',
+          },
+        }
+      : {
+          '@type': 'Place',
+          name: `${ev.city}, ${ev.province}`,
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: ev.city,
+            addressRegion: ev.province,
+            addressCountry: 'CA',
+          },
+        },
     organizer: { '@type': 'Organization', name: SITE.organizerName, url: SITE.organizerUrl },
     offers: {
       '@type': 'Offer',
@@ -1393,7 +1420,14 @@ function icsFor(ev) {
     `DTEND:${icsStamp(endISO(ev))}`,
     fold(`SUMMARY:${icsText(eventTitle(ev))}`),
     fold(`DESCRIPTION:${icsText(`${SITE.tagline}. ${U("freeToAttend","Free to attend")}. ${U("icsDetails","Details")}: ${eventUrl(ev)}`)}`),
-    fold(`LOCATION:${icsText([ev.venue.name, venueLine(ev.venue)].filter(Boolean).join(', '))}`),
+    fold(`LOCATION:${icsText(
+      ((ev.venue && ev.venue.name)
+        ? [ev.venue.name, venueLine(ev.venue)]
+        : [ev.city, ev.province]
+      )
+        .filter(Boolean)
+        .join(', ')
+    )}`),
     `URL:${eventUrl(ev)}`,
     'END:VEVENT',
     'END:VCALENDAR',

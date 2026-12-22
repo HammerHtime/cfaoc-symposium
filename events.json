@@ -465,7 +465,7 @@
     },
     {
       "slug": "toronto",
-      "status": "tba",
+      "status": "open",
       "city": "Toronto",
       "province": "ON",
       "provinceName": "",
@@ -497,7 +497,7 @@
     },
     {
       "slug": "moncton",
-      "status": "tba",
+      "status": "open",
       "city": "Moncton",
       "province": "NB",
       "provinceName": "",
@@ -864,7 +864,9 @@
           "thxTitle2": "reçue",
           "perNight": "par nuit",
           "roomBlockLead": "Besoin d'une chambre ? Un bloc de chambres pour les délégués est retenu ici à",
-          "roomBlockLink": "voir la section hôtel"
+          "roomBlockLink": "voir la section hôtel",
+          "venueTba": "Lieu à confirmer",
+          "venueTbaBody": "L'hôtel hôte est en cours de confirmation. L'adresse, les renseignements pour s'y rendre et le bloc de chambres seront affichés ici dès la signature de l'entente."
         },
         "navHome": "Accueil",
         "navRegister": "Inscription",
