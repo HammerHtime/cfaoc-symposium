@@ -1111,6 +1111,7 @@ function footer() {
       <ul>
         <li><a href="mailto:${attr(SITE.contactEmail)}">${esc(SITE.contactEmail)}</a></li>
         ${SITE.organizerUrl ? `<li><a href="${attr(SITE.organizerUrl)}" target="_blank" rel="noopener">${esc(SITE.organizerName)}</a></li>` : ''}
+        <li><a href="/resources/members/sign-in">${esc(U("memberLibrary","Member library"))}</a></li>
         <li><a href="${attr(home())}#faq">${esc(C.faqHeading)}</a></li>
       </ul>
     </div>
